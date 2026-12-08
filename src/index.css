@@ -2,16 +2,165 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
-  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm shadow-brand-600/30; }
-  .btn-dark { @apply btn bg-ink text-white hover:bg-slate-800; }
-  .btn-ghost { @apply btn bg-white text-ink border border-slate-200 hover:bg-slate-100; }
-  .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
-  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
-  .card { @apply rounded-2xl bg-white border border-slate-100 shadow-sm; }
-  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+/* =========================
+   SAHULAT LUXURY THEME
+   BLACK & GOLD
+========================= */
+
+:root {
+  --brand-gold: #d4af37;
+  --brand-gold-light: #f1d77a;
+  --brand-gold-dark: #aa8625;
+  --main-black: #111111;
+  --card-black: #1c1c1c;
+  --border-gold: #40351b;
+  --text-white: #ffffff;
+  --text-muted: #b8b8b8;
 }
 
-.urdu { font-family: 'Noto Nastaliq Urdu', serif; }
-html { scroll-behavior: smooth; }
+/* Main Website */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--main-black);
+  color: var(--text-white);
+  font-family: Arial, sans-serif;
+}
+
+/* Headings */
+
+h1, h2, h3, h4 {
+  color: var(--brand-gold);
+}
+
+/* Buttons */
+
+@layer components {
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    @apply btn;
+    background: var(--brand-gold);
+    color: #111111;
+    border: 1px solid var(--brand-gold);
+  }
+
+  .btn-primary:hover {
+    background: var(--brand-gold-light);
+  }
+
+  .btn-dark {
+    @apply btn;
+    background: #292929;
+    color: white;
+    border: 1px solid var(--border-gold);
+  }
+
+  .btn-dark:hover {
+    background: #38301c;
+  }
+
+  .btn-ghost {
+    @apply btn;
+    background: transparent;
+    color: var(--brand-gold);
+    border: 1px solid var(--brand-gold);
+  }
+
+  .btn-ghost:hover {
+    background: #292313;
+  }
+
+  .btn-danger {
+    @apply btn;
+    background: #dc2626;
+    color: white;
+  }
+
+  /* Input Fields */
+
+  .input {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border-gold);
+    background: #202020;
+    color: white;
+    padding: 11px 14px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .input:focus {
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 2px #d4af3730;
+  }
+
+  .input::placeholder {
+    color: #888888;
+  }
+
+  /* Cards */
+
+  .card {
+    background: var(--card-black);
+    border: 1px solid var(--border-gold);
+    border-radius: 18px;
+    color: white;
+    box-shadow: 0 4px 15px #00000040;
+  }
+
+  .card:hover {
+    border-color: var(--brand-gold);
+    transition: 0.2s ease;
+  }
+
+  /* Labels */
+
+  .label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--brand-gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Links */
+
+a {
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--brand-gold-light);
+}
+
+/* Selection */
+
+::selection {
+  background: var(--brand-gold);
+  color: #111111;
+}
+
+/* Urdu Font */
+
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+}
