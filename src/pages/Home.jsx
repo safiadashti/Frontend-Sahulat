@@ -104,30 +104,28 @@ export default function Home() {
             </div>
           </div>
 
-          {/* HERO IMAGE */}
-          <div className="relative hidden md:block">
+{/* HERO IMAGE */}
+<div className="relative">
 
-            <img
-              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=75"
-              alt="Home service professional"
-              className="h-[420px] w-full rounded-3xl border-2 border-[#d4af37]/40 object-cover shadow-2xl"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
+  <img
+    src="/home-service-worker.png"
+    alt="Professional Sahulat home service worker"
+    className="h-[320px] w-full rounded-3xl border-2 border-[#d4af37]/50 object-cover shadow-2xl md:h-[420px]"
+    onError={(e) => {
+      e.currentTarget.style.display = 'none';
+    }}
+  />
 
-            <div className="absolute -bottom-5 -left-5 rounded-2xl border border-[#d4af37]/40 bg-[#1c1c1c] p-4 shadow-xl">
-              <div className="text-xs text-gray-400">
-                Booking SH-2026-0001
-              </div>
-              <div className="mt-1 font-bold text-[#d4af37]">
-                On the way →
-              </div>
-            </div>
+  <div className="absolute -bottom-5 left-4 rounded-2xl border border-[#d4af37]/40 bg-[#1c1c1c] p-4 shadow-xl">
+    <div className="text-xs text-gray-400">
+      Professional Home Services
+    </div>
+    <div className="mt-1 font-bold text-[#d4af37]">
+      Trusted Workers ✓
+    </div>
+  </div>
 
-          </div>
-
-        </div>
+</div>
       </section>
 
       {/* CATEGORIES */}
