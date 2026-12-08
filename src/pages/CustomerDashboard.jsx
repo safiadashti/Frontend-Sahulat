@@ -12,76 +12,254 @@ export default function CustomerDashboard() {
   const [amount, setAmount] = useState(1000);
 
   const load = useCallback(() => {
-    api.get('/bookings', { params: status ? { status } : {} }).then((r) => setBookings(r.data.bookings)).catch(() => {}).finally(() => setLoading(false));
+    api.get('/bookings', { params: status ? { status } : {} })
+      .then((r) => setBookings(r.data.bookings))
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, [status]);
 
-  useEffect(() => { load(); }, [load, tick]);
+  useEffect(() => {
+    load();
+  }, [load, tick]);
 
   const topup = async () => {
     try {
-      await api.post('/payments/topup', { amount });
+      await api.post('/payments/topup', { amount: Number(amount) });
       await refreshUser();
       toast(`PKR ${amount} added to wallet`, 'success');
-    } catch (e) { toast(errMsg(e), 'error'); }
+    } catch (e) {
+      toast(errMsg(e), 'error');
+    }
   };
 
-  const active = bookings.filter((b) => !['Completed', 'Cancelled'].includes(b.status)).length;
+  const active = bookings.filter(
+    (b) => !['Completed', 'Cancelled'].includes(b.status)
+  ).length;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold">Hello, {user.name.split(' ')[0]}</h1>
-          <p className="text-slate-500">Manage your bookings and wallet.</p>
-        </div>
-        <Link to="/services" className="btn-primary">+ New booking</Link>
-      </div>
+    <div className="min-h-screen bg-[#111111] px-4 py-10 text-white">
 
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        <div className="card bg-gradient-to-br from-brand-700 to-brand-500 p-5 text-white">
-          <div className="text-xs uppercase tracking-wide text-brand-100">Sahulat Wallet</div>
-          <div className="mt-1 text-3xl font-extrabold">PKR {user.wallet?.toLocaleString()}</div>
-          <div className="mt-3 flex gap-2">
-            <input type="number" min="100" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-28 rounded-lg bg-white/20 px-3 py-1.5 text-sm text-white outline-none placeholder:text-white/60" />
-            <button onClick={topup} className="rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-brand-700">Top up</button>
+      <div className="mx-auto max-w-7xl">
+
+        {/* HEADER */}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#d4af37]">
+              Welcome to Sahulat
+            </p>
+
+            <h1 className="mt-2 text-3xl font-extrabold text-white md:text-4xl">
+              Hello, {user.name.split(' ')[0]} 👋
+            </h1>
+
+            <p className="mt-2 text-gray-400">
+              Manage your bookings and wallet.
+            </p>
           </div>
-          <div className="mt-1 text-[11px] text-brand-100">Simulated money for demo</div>
+
+          <Link
+            to="/services"
+            className="rounded-xl bg-[#d4af37] px-6 py-3 font-bold text-black shadow-lg transition hover:bg-[#f1d77a]"
+          >
+            + New booking
+          </Link>
         </div>
-        <div className="card p-5"><div className="text-xs uppercase text-slate-500">Active bookings</div><div className="mt-1 text-3xl font-extrabold">{active}</div></div>
-        <div className="card p-5"><div className="text-xs uppercase text-slate-500">Total bookings</div><div className="mt-1 text-3xl font-extrabold">{bookings.length}</div></div>
-      </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-extrabold">My bookings</h2>
-        <select className="input !w-auto" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">All statuses</option>
-          {['Requested', 'Accepted', 'On the way', 'In Progress', 'Completed', 'Cancelled'].map((s) => <option key={s}>{s}</option>)}
-        </select>
-      </div>
+        {/* DASHBOARD CARDS */}
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
 
-      {loading ? <div className="py-16 text-center text-slate-500">Loading...</div> : bookings.length === 0 ? (
-        <div className="card mt-4 p-10 text-center text-slate-500">No bookings yet. <Link to="/services" className="font-semibold text-brand-700">Book your first service</Link></div>
-      ) : (
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {bookings.map((b) => (
-            <Link key={b._id} to={`/booking/${b._id}`} className="card p-5 transition hover:shadow-lg">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="text-xs font-mono text-slate-500">{b.trackingNumber}</div>
-                  <div className="font-bold">{b.serviceTitle}</div>
-                </div>
-                <StatusBadge status={b.status} />
-              </div>
-              <div className="mt-2 text-sm text-slate-500">{b.area} - {new Date(b.createdAt).toLocaleDateString()}</div>
-              <div className="mt-3 flex items-center justify-between text-sm">
-                <span className="font-extrabold">PKR {b.amount.toLocaleString()}</span>
-                <span className={b.paid ? 'font-semibold text-brand-700' : 'font-semibold text-amber-600'}>{b.paid ? 'Paid' : 'Unpaid'}</span>
-              </div>
-              {b.provider && <div className="mt-2 flex items-center gap-2 text-sm text-slate-600">{b.provider.name} {b.provider.verificationStatus === 'verified' && <VerifiedBadge small />}</div>}
+          {/* WALLET */}
+          <div className="rounded-2xl border border-[#d4af37]/50 bg-gradient-to-br from-[#3a3018] to-[#191919] p-6 shadow-xl">
+
+            <div className="text-sm font-bold uppercase tracking-wider text-[#e8ca70]">
+              Sahulat Wallet
+            </div>
+
+            <div className="mt-3 text-3xl font-extrabold text-[#f1d77a]">
+              PKR {user.wallet?.toLocaleString()}
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              <input
+                type="number"
+                min="100"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                className="w-28 rounded-lg border border-[#d4af37]/40 bg-black/40 px-3 py-2 text-white outline-none focus:border-[#d4af37]"
+              />
+
+              <button
+                onClick={topup}
+                className="rounded-lg bg-[#d4af37] px-4 py-2 font-bold text-black transition hover:bg-[#f1d77a]"
+              >
+                Top up
+              </button>
+            </div>
+
+            <p className="mt-3 text-xs text-gray-400">
+              Simulated money for demo
+            </p>
+          </div>
+
+          {/* ACTIVE BOOKINGS */}
+          <div className="rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-6 shadow-lg transition hover:border-[#d4af37]">
+            <div className="text-sm font-semibold uppercase tracking-wide text-gray-400">
+              Active Bookings
+            </div>
+
+            <div className="mt-4 text-4xl font-extrabold text-[#d4af37]">
+              {active}
+            </div>
+
+            <p className="mt-2 text-sm text-gray-400">
+              Currently running bookings
+            </p>
+          </div>
+
+          {/* TOTAL BOOKINGS */}
+          <div className="rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-6 shadow-lg transition hover:border-[#d4af37]">
+            <div className="text-sm font-semibold uppercase tracking-wide text-gray-400">
+              Total Bookings
+            </div>
+
+            <div className="mt-4 text-4xl font-extrabold text-[#d4af37]">
+              {bookings.length}
+            </div>
+
+            <p className="mt-2 text-sm text-gray-400">
+              All your service bookings
+            </p>
+          </div>
+
+        </div>
+
+        {/* MY BOOKINGS */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
+
+          <div>
+            <h2 className="text-2xl font-extrabold text-[#d4af37]">
+              My Bookings
+            </h2>
+
+            <p className="mt-1 text-sm text-gray-400">
+              Track and manage your services
+            </p>
+          </div>
+
+          <select
+            className="rounded-xl border border-[#d4af37]/50 bg-[#1c1c1c] px-4 py-3 text-white outline-none focus:border-[#d4af37]"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+          >
+            <option value="">All statuses</option>
+
+            {[
+              'Requested',
+              'Accepted',
+              'On the way',
+              'In Progress',
+              'Completed',
+              'Cancelled'
+            ].map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+
+        </div>
+
+        {/* LOADING */}
+        {loading ? (
+          <div className="py-16 text-center text-[#d4af37]">
+            Loading bookings...
+          </div>
+
+        ) : bookings.length === 0 ? (
+
+          <div className="mt-6 rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-12 text-center">
+
+            <div className="text-5xl">📋</div>
+
+            <h3 className="mt-4 text-xl font-bold text-[#d4af37]">
+              No Bookings Yet
+            </h3>
+
+            <p className="mt-2 text-gray-400">
+              Book your first service with Sahulat.
+            </p>
+
+            <Link
+              to="/services"
+              className="mt-6 inline-block rounded-xl bg-[#d4af37] px-6 py-3 font-bold text-black transition hover:bg-[#f1d77a]"
+            >
+              Explore Services →
             </Link>
-          ))}
-        </div>
-      )}
+
+          </div>
+
+        ) : (
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+
+            {bookings.map((b) => (
+
+              <Link
+                key={b._id}
+                to={`/booking/${b._id}`}
+                className="rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#d4af37] hover:shadow-xl hover:shadow-[#d4af37]/10"
+              >
+
+                <div className="flex items-start justify-between gap-3">
+
+                  <div>
+                    <div className="text-xs font-mono text-gray-500">
+                      {b.trackingNumber}
+                    </div>
+
+                    <div className="mt-2 text-lg font-bold text-white">
+                      {b.serviceTitle}
+                    </div>
+                  </div>
+
+                  <StatusBadge status={b.status} />
+
+                </div>
+
+                <div className="mt-4 text-sm text-gray-400">
+                  📍 {b.area} - {new Date(b.createdAt).toLocaleDateString()}
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-[#40351b] pt-4">
+
+                  <span className="font-extrabold text-[#d4af37]">
+                    PKR {b.amount.toLocaleString()}
+                  </span>
+
+                  <span className={b.paid ? 'font-semibold text-[#d4af37]' : 'font-semibold text-amber-400'}>
+                    {b.paid ? '✓ Paid' : 'Unpaid'}
+                  </span>
+
+                </div>
+
+                {b.provider && (
+                  <div className="mt-4 flex items-center gap-2 text-sm text-gray-300">
+                    {b.provider.name}
+                    {b.provider.verificationStatus === 'verified' && (
+                      <VerifiedBadge small />
+                    )}
+                  </div>
+                )}
+
+              </Link>
+
+            ))}
+
+          </div>
+
+        )}
+
+      </div>
     </div>
   );
 }
