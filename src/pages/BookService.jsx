@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -42,7 +43,6 @@ export default function BookService() {
 
       toast(`Booking ${data.booking.trackingNumber} created`, 'success');
       nav(`/booking/${data.booking._id}`);
-
     } catch (e) {
       setErr(errMsg(e));
     }
@@ -51,11 +51,11 @@ export default function BookService() {
   };
 
   const fieldClass =
-    "w-full rounded-xl border border-[#40351b] bg-[#252525] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37]/40";
+    "w-full rounded-xl border border-[#D4AF37]/30 bg-[#111111] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40";
 
   if (service === null) {
     return (
-      <div className="min-h-screen bg-[#111111] p-20 text-center text-[#d4af37]">
+      <div className="min-h-screen bg-[#111111] p-20 text-center text-[#D4AF37]">
         {err || 'Loading...'}
       </div>
     );
@@ -71,17 +71,16 @@ export default function BookService() {
 
   return (
     <div className="min-h-screen bg-[#111111] px-4 py-12 text-white">
-
       <div className="mx-auto max-w-5xl">
 
         {/* PAGE HEADING */}
         <div className="mb-8 text-center">
-          <p className="font-semibold uppercase tracking-widest text-[#d4af37]">
+          <p className="font-semibold uppercase tracking-widest text-[#D4AF37]">
             SAHULAT SERVICES
           </p>
 
           <h1 className="mt-3 text-3xl font-extrabold md:text-4xl">
-            Book Your <span className="text-[#d4af37]">Service</span>
+            Book Your <span className="text-[#D4AF37]">Service</span>
           </h1>
 
           <p className="mt-3 text-gray-400">
@@ -92,9 +91,9 @@ export default function BookService() {
         <div className="grid items-start gap-7 md:grid-cols-5">
 
           {/* SERVICE DETAILS */}
-          <div className="overflow-hidden rounded-2xl border border-[#d4af37]/40 bg-[#1c1c1c] shadow-xl md:col-span-2">
+          <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#1F1F1F] shadow-xl md:col-span-2">
 
-            <div className="h-52 bg-[#292929]">
+            <div className="h-52 bg-[#111111]">
               {service.image && (
                 <img
                   src={service.image}
@@ -108,8 +107,7 @@ export default function BookService() {
             </div>
 
             <div className="p-6">
-
-              <div className="text-xs font-bold uppercase tracking-wider text-[#d4af37]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#D4AF37]">
                 {service.category}
               </div>
 
@@ -121,40 +119,34 @@ export default function BookService() {
                 {service.description}
               </p>
 
-              <div className="mt-6 border-t border-[#40351b] pt-5">
-
+              <div className="mt-6 border-t border-[#D4AF37]/20 pt-5">
                 <p className="text-xs uppercase tracking-wide text-gray-400">
                   Service Price
                 </p>
 
-                <div className="mt-2 text-3xl font-extrabold text-[#d4af37]">
+                <div className="mt-2 text-3xl font-extrabold text-[#D4AF37]">
                   PKR {Number(service.price || 0).toLocaleString()}
                 </div>
-
               </div>
 
-              <div className="mt-5 rounded-xl border border-[#d4af37]/30 bg-[#292313] p-4">
-
+              <div className="mt-5 rounded-xl border border-[#D4AF37]/30 bg-[#111111] p-4">
                 <p className="text-xs text-gray-400">
                   Your Sahulat Wallet
                 </p>
 
-                <p className="mt-1 text-xl font-bold text-[#e8ca70]">
+                <p className="mt-1 text-xl font-bold text-[#D4AF37]">
                   PKR {user?.wallet?.toLocaleString() || 0}
                 </p>
-
               </div>
-
             </div>
           </div>
 
           {/* BOOKING FORM */}
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="space-y-5 rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-6 shadow-xl md:col-span-3 md:p-8"
+            className="space-y-5 rounded-2xl border border-[#D4AF37]/30 bg-[#1F1F1F] p-6 shadow-xl md:col-span-3 md:p-8"
           >
-
-            <h2 className="border-b border-[#40351b] pb-4 text-2xl font-extrabold text-[#d4af37]">
+            <h2 className="border-b border-[#D4AF37]/20 pb-4 text-2xl font-extrabold text-[#D4AF37]">
               Booking Details
             </h2>
 
@@ -177,7 +169,6 @@ export default function BookService() {
                 })}
               >
                 <option value="">Select area</option>
-
                 {AREAS.map((a) => (
                   <option key={a} value={a}>
                     {a}
@@ -244,7 +235,7 @@ export default function BookService() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-[#d4af37] px-6 py-4 font-extrabold text-black shadow-lg transition hover:bg-[#f1d77a] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl bg-[#D4AF37] px-6 py-4 font-extrabold text-black shadow-lg transition hover:bg-[#E5C45A] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy ? 'Booking...' : 'Confirm Booking →'}
             </button>
@@ -252,9 +243,7 @@ export default function BookService() {
             <p className="text-center text-xs text-gray-500">
               You can pay from your Sahulat Wallet after booking.
             </p>
-
           </form>
-
         </div>
       </div>
     </div>
