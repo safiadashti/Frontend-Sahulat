@@ -9,7 +9,6 @@ const FAQ = [
   { q: 'provider', a: 'To work as a provider, register as Provider, upload your documents, and wait for admin verification.' },
 ];
 
-// Floating help chat: customers/providers talk to customer service (admin team). Admin replies from the dashboard.
 export default function ChatWidget() {
   const { user, tick } = useAuth();
   const [open, setOpen] = useState(false);
@@ -45,13 +44,13 @@ export default function ChatWidget() {
     setMsgs((m) => [...m, { _id: 'f' + Math.random(), senderRole: 'customer', text: `Help: ${item.q}`, local: true }, { _id: 'b' + Math.random(), senderRole: 'admin', senderName: 'Sahulat Bot', text: item.a, local: true }]);
   };
 
-  if (user?.role === 'admin') return null; // admins use the Support tab in the dashboard
+  if (user?.role === 'admin') return null;
 
   return (
     <>
       <button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-brand-600 text-white shadow-xl shadow-brand-600/40 transition hover:scale-105"
+        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full border border-[#d4af37] bg-[#d4af37] text-black shadow-xl shadow-[#d4af37]/30 transition hover:scale-105"
         aria-label="Open help chat"
       >
         {open ? (
@@ -62,20 +61,20 @@ export default function ChatWidget() {
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-5 z-50 flex h-[480px] w-[360px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-          <div className="bg-gradient-to-r from-brand-700 to-brand-500 p-4 text-white">
+        <div className="fixed bottom-24 right-5 z-50 flex h-[480px] w-[360px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-[#d4af37]/40 bg-[#111111] shadow-2xl">
+          <div className="border-b border-[#d4af37]/30 bg-[#1c1c1c] p-4 text-[#d4af37]">
             <div className="font-bold">Sahulat Help Centre</div>
-            <div className="text-xs text-brand-100">Customer service replies here. Aap Urdu ya English mein likh sakte hain.</div>
+            <div className="text-xs text-gray-400">Customer service replies here. Aap Urdu ya English mein likh sakte hain.</div>
           </div>
 
-          <div className="flex-1 space-y-2 overflow-y-auto bg-slate-50 p-3">
-            {msgs.length === 0 && <div className="rounded-xl bg-white p-3 text-sm text-slate-600">Assalam o Alaikum! Tell us your problem about a booking, payment, tutor, plumber, electrician or repair. We will help you.</div>}
+          <div className="flex-1 space-y-2 overflow-y-auto bg-[#0d0d0d] p-3">
+            {msgs.length === 0 && <div className="rounded-xl border border-[#d4af37]/20 bg-[#1c1c1c] p-3 text-sm text-gray-300">Assalam o Alaikum! Tell us your problem about a booking, payment, tutor, plumber, electrician or repair. We will help you.</div>}
             {msgs.map((m) => {
               const mine = m.senderRole !== 'admin';
               return (
                 <div key={m._id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${mine ? 'bg-brand-600 text-white' : 'bg-white text-ink shadow-sm'}`}>
-                    {!mine && <div className="mb-0.5 text-[10px] font-bold text-brand-700">{m.senderName || 'Support'}</div>}
+                  <div className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm ${mine ? 'bg-[#d4af37] text-black' : 'border border-[#d4af37]/20 bg-[#242424] text-gray-100'}`}>
+                    {!mine && <div className="mb-0.5 text-[10px] font-bold text-[#d4af37]">{m.senderName || 'Support'}</div>}
                     {m.text}
                   </div>
                 </div>
@@ -85,22 +84,22 @@ export default function ChatWidget() {
           </div>
 
           {!canChat ? (
-            <div className="space-y-2 border-t p-3 text-sm">
-              <div className="text-slate-600">Please login to chat with customer service.</div>
+            <div className="space-y-2 border-t border-[#d4af37]/30 bg-[#151515] p-3 text-sm">
+              <div className="text-gray-300">Please login to chat with customer service.</div>
               <div className="flex flex-wrap gap-1.5">
-                {FAQ.map((f) => <button key={f.q} onClick={() => faq(f)} className="rounded-full border px-2.5 py-1 text-xs hover:bg-slate-100">{f.q}</button>)}
+                {FAQ.map((f) => <button key={f.q} onClick={() => faq(f)} className="rounded-full border border-[#d4af37]/40 px-2.5 py-1 text-xs text-[#d4af37] hover:bg-[#d4af37]/10">{f.q}</button>)}
               </div>
-              <a href="/login" className="btn-primary w-full">Login to chat</a>
+              <a href="/login" className="block w-full rounded-lg bg-[#d4af37] px-4 py-2 text-center font-semibold text-black">Login to chat</a>
             </div>
           ) : (
-            <form onSubmit={send} className="border-t p-3">
+            <form onSubmit={send} className="border-t border-[#d4af37]/30 bg-[#151515] p-3">
               <div className="mb-2 flex flex-wrap gap-1.5">
-                {FAQ.map((f) => <button type="button" key={f.q} onClick={() => faq(f)} className="rounded-full border px-2.5 py-1 text-xs hover:bg-slate-100">{f.q}</button>)}
+                {FAQ.map((f) => <button type="button" key={f.q} onClick={() => faq(f)} className="rounded-full border border-[#d4af37]/40 px-2.5 py-1 text-xs text-[#d4af37] hover:bg-[#d4af37]/10">{f.q}</button>)}
               </div>
-              {err && <div className="mb-1 text-xs text-rose-600">{err}</div>}
+              {err && <div className="mb-1 text-xs text-rose-400">{err}</div>}
               <div className="flex gap-2">
-                <input className="input" placeholder="Type your problem..." value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} />
-                <button className="btn-primary" disabled={busy}>Send</button>
+                <input className="min-w-0 flex-1 rounded-lg border border-[#d4af37]/40 bg-[#242424] px-3 py-2 text-sm text-white outline-none placeholder:text-gray-500 focus:border-[#d4af37]" placeholder="Type your problem..." value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} />
+                <button className="rounded-lg bg-[#d4af37] px-4 py-2 font-semibold text-black hover:bg-[#e5c158]" disabled={busy}>Send</button>
               </div>
             </form>
           )}
