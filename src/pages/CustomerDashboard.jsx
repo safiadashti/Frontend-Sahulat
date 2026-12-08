@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { errMsg } from '../api';
@@ -6,12 +7,15 @@ import StatusBadge, { VerifiedBadge } from '../components/StatusBadge.jsx';
 
 export default function CustomerDashboard() {
   const { user, refreshUser, tick, toast } = useAuth();
+
   const [bookings, setBookings] = useState([]);
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(true);
   const [amount, setAmount] = useState(1000);
 
   const load = useCallback(() => {
+    setLoading(true);
+
     api.get('/bookings', { params: status ? { status } : {} })
       .then((r) => setBookings(r.data.bookings))
       .catch(() => {})
@@ -38,13 +42,12 @@ export default function CustomerDashboard() {
 
   return (
     <div className="min-h-screen bg-[#111111] px-4 py-10 text-white">
-
       <div className="mx-auto max-w-7xl">
 
         {/* HEADER */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-[#d4af37]">
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#D4AF37]">
               Welcome to Sahulat
             </p>
 
@@ -59,7 +62,7 @@ export default function CustomerDashboard() {
 
           <Link
             to="/services"
-            className="rounded-xl bg-[#d4af37] px-6 py-3 font-bold text-black shadow-lg transition hover:bg-[#f1d77a]"
+            className="rounded-xl bg-[#D4AF37] px-6 py-3 font-bold text-black shadow-lg transition hover:bg-[#b8962e]"
           >
             + New booking
           </Link>
@@ -69,13 +72,13 @@ export default function CustomerDashboard() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">
 
           {/* WALLET */}
-          <div className="rounded-2xl border border-[#d4af37]/50 bg-gradient-to-br from-[#3a3018] to-[#191919] p-6 shadow-xl">
+          <div className="rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#302817] to-[#1F1F1F] p-6 shadow-xl">
 
-            <div className="text-sm font-bold uppercase tracking-wider text-[#e8ca70]">
+            <div className="text-sm font-bold uppercase tracking-wider text-[#D4AF37]">
               Sahulat Wallet
             </div>
 
-            <div className="mt-3 text-3xl font-extrabold text-[#f1d77a]">
+            <div className="mt-3 text-3xl font-extrabold text-[#D4AF37]">
               PKR {user.wallet?.toLocaleString()}
             </div>
 
@@ -85,12 +88,12 @@ export default function CustomerDashboard() {
                 min="100"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-28 rounded-lg border border-[#d4af37]/40 bg-black/40 px-3 py-2 text-white outline-none focus:border-[#d4af37]"
+                className="w-28 rounded-lg border border-[#D4AF37]/40 bg-[#111111] px-3 py-2 text-white outline-none focus:border-[#D4AF37]"
               />
 
               <button
                 onClick={topup}
-                className="rounded-lg bg-[#d4af37] px-4 py-2 font-bold text-black transition hover:bg-[#f1d77a]"
+                className="rounded-lg bg-[#D4AF37] px-4 py-2 font-bold text-black transition hover:bg-[#b8962e]"
               >
                 Top up
               </button>
@@ -102,12 +105,12 @@ export default function CustomerDashboard() {
           </div>
 
           {/* ACTIVE BOOKINGS */}
-          <div className="rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-6 shadow-lg transition hover:border-[#d4af37]">
+          <div className="rounded-2xl border border-[#D4AF37]/20 bg-[#1F1F1F] p-6 shadow-lg transition hover:border-[#D4AF37]">
             <div className="text-sm font-semibold uppercase tracking-wide text-gray-400">
               Active Bookings
             </div>
 
-            <div className="mt-4 text-4xl font-extrabold text-[#d4af37]">
+            <div className="mt-4 text-4xl font-extrabold text-[#D4AF37]">
               {active}
             </div>
 
@@ -117,12 +120,12 @@ export default function CustomerDashboard() {
           </div>
 
           {/* TOTAL BOOKINGS */}
-          <div className="rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-6 shadow-lg transition hover:border-[#d4af37]">
+          <div className="rounded-2xl border border-[#D4AF37]/20 bg-[#1F1F1F] p-6 shadow-lg transition hover:border-[#D4AF37]">
             <div className="text-sm font-semibold uppercase tracking-wide text-gray-400">
               Total Bookings
             </div>
 
-            <div className="mt-4 text-4xl font-extrabold text-[#d4af37]">
+            <div className="mt-4 text-4xl font-extrabold text-[#D4AF37]">
               {bookings.length}
             </div>
 
@@ -130,14 +133,12 @@ export default function CustomerDashboard() {
               All your service bookings
             </p>
           </div>
-
         </div>
 
         {/* MY BOOKINGS */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
-
           <div>
-            <h2 className="text-2xl font-extrabold text-[#d4af37]">
+            <h2 className="text-2xl font-extrabold text-[#D4AF37]">
               My Bookings
             </h2>
 
@@ -147,7 +148,7 @@ export default function CustomerDashboard() {
           </div>
 
           <select
-            className="rounded-xl border border-[#d4af37]/50 bg-[#1c1c1c] px-4 py-3 text-white outline-none focus:border-[#d4af37]"
+            className="rounded-xl border border-[#D4AF37]/50 bg-[#1F1F1F] px-4 py-3 text-white outline-none focus:border-[#D4AF37]"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           >
@@ -161,27 +162,24 @@ export default function CustomerDashboard() {
               'Completed',
               'Cancelled'
             ].map((s) => (
-              <option key={s} value={s}>
+              <option key={s} value={s} className="bg-[#1F1F1F]">
                 {s}
               </option>
             ))}
           </select>
-
         </div>
 
         {/* LOADING */}
         {loading ? (
-          <div className="py-16 text-center text-[#d4af37]">
+          <div className="py-16 text-center text-[#D4AF37]">
             Loading bookings...
           </div>
-
         ) : bookings.length === 0 ? (
 
-          <div className="mt-6 rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-12 text-center">
-
+          <div className="mt-6 rounded-2xl border border-[#D4AF37]/20 bg-[#1F1F1F] p-12 text-center">
             <div className="text-5xl">📋</div>
 
-            <h3 className="mt-4 text-xl font-bold text-[#d4af37]">
+            <h3 className="mt-4 text-xl font-bold text-[#D4AF37]">
               No Bookings Yet
             </h3>
 
@@ -191,29 +189,24 @@ export default function CustomerDashboard() {
 
             <Link
               to="/services"
-              className="mt-6 inline-block rounded-xl bg-[#d4af37] px-6 py-3 font-bold text-black transition hover:bg-[#f1d77a]"
+              className="mt-6 inline-block rounded-xl bg-[#D4AF37] px-6 py-3 font-bold text-black transition hover:bg-[#b8962e]"
             >
               Explore Services →
             </Link>
-
           </div>
 
         ) : (
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-
             {bookings.map((b) => (
-
               <Link
                 key={b._id}
                 to={`/booking/${b._id}`}
-                className="rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#d4af37] hover:shadow-xl hover:shadow-[#d4af37]/10"
+                className="rounded-2xl border border-[#D4AF37]/20 bg-[#1F1F1F] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D4AF37] hover:shadow-xl hover:shadow-[#D4AF37]/10"
               >
-
                 <div className="flex items-start justify-between gap-3">
-
                   <div>
-                    <div className="text-xs font-mono text-gray-500">
+                    <div className="font-mono text-xs text-gray-500">
                       {b.trackingNumber}
                     </div>
 
@@ -223,42 +216,41 @@ export default function CustomerDashboard() {
                   </div>
 
                   <StatusBadge status={b.status} />
-
                 </div>
 
                 <div className="mt-4 text-sm text-gray-400">
                   📍 {b.area} - {new Date(b.createdAt).toLocaleDateString()}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#40351b] pt-4">
-
-                  <span className="font-extrabold text-[#d4af37]">
+                <div className="mt-5 flex items-center justify-between border-t border-[#D4AF37]/20 pt-4">
+                  <span className="font-extrabold text-[#D4AF37]">
                     PKR {b.amount.toLocaleString()}
                   </span>
 
-                  <span className={b.paid ? 'font-semibold text-[#d4af37]' : 'font-semibold text-amber-400'}>
+                  <span
+                    className={
+                      b.paid
+                        ? 'font-semibold text-emerald-400'
+                        : 'font-semibold text-amber-400'
+                    }
+                  >
                     {b.paid ? '✓ Paid' : 'Unpaid'}
                   </span>
-
                 </div>
 
                 {b.provider && (
                   <div className="mt-4 flex items-center gap-2 text-sm text-gray-300">
                     {b.provider.name}
+
                     {b.provider.verificationStatus === 'verified' && (
                       <VerifiedBadge small />
                     )}
                   </div>
                 )}
-
               </Link>
-
             ))}
-
           </div>
-
         )}
-
       </div>
     </div>
   );
