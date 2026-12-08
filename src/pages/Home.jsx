@@ -125,23 +125,7 @@ export default function Home() {
           {CATS.map((c) => (
             <Link
               key={c.name}
-           {/* HERO IMAGE */}
-<div className="relative">
-  <img
-    src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=85"
-    alt="Professional home service worker"
-    className="h-[320px] w-full rounded-3xl border-2 border-[#d4af37]/50 object-cover shadow-2xl md:h-[420px]"
-  />
-
-  <div className="absolute -bottom-5 left-4 rounded-2xl border border-[#d4af37]/40 bg-[#1c1c1c] p-4 shadow-xl">
-    <div className="text-xs text-gray-400">
-      Professional Home Services
-    </div>
-    <div className="mt-1 font-bold text-[#d4af37]">
-      Trusted Workers ✓
-    </div>
-  </div>
-</div>   to={`/services?category=${encodeURIComponent(c.name)}`}
+           to={`/services?category=${encodeURIComponent(c.name)}`}
               className="rounded-2xl border border-[#40351b] bg-[#1c1c1c] p-5 text-center transition duration-300 hover:-translate-y-2 hover:border-[#d4af37] hover:bg-[#292313]"
             >
 
@@ -161,6 +145,22 @@ export default function Home() {
           ))}
 
         </div>
+        {/* HERO IMAGE */}
+<div className="relative">
+  <img
+    src="/sahulat-worker.png"
+    alt="Sahulat professional worker"
+    className="h-[320px] w-full rounded-3xl border-2 border-[#d4af37]/50 object-cover shadow-2xl md:h-[420px]"
+  />
+  <div className="absolute -bottom-5 left-4 rounded-2xl border border-[#d4af37]/40 bg-[#1c1c1c] p-4 shadow-xl">
+    <div className="text-xs text-gray-400">
+      Professional Home Services
+    </div>
+    <div className="mt-1 font-bold text-[#d4af37]">
+      Trusted Workers ✓
+    </div>
+  </div>
+</div>
       </section>
 
       {/* POPULAR SERVICES */}
